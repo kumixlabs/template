@@ -34,9 +34,9 @@
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
+    "lint-staged": "^17.7.0",
     "rimraf": "^6.1.4",
-    "turbo": "^2.11.13",
+    "turbo": "^2.11.14",
     "typescript": "catalog:",
     "vitest": "^5.1.2"
   },
