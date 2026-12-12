@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # tags needed so `changeset git-tag` skips existing ones
 
       # Steps after a failed composite step are skipped by default,
       # so changesets only runs when all checks pass.
