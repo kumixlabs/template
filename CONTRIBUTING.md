@@ -4,7 +4,7 @@ Thank you for your interest in contributing! This template aims to provide a cle
 
 ## Code of Conduct
 
-This project and everyone participating in it is governed by our [Code of Conduct](./CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code. Please report unacceptable behavior to the maintainers via email (replace with your contact email).
+This project and everyone participating in it is governed by our [Code of Conduct](./CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code. Please report unacceptable behavior to the maintainers via email (`hai@kumix.io`).
 
 ## Why Contribute?
 
@@ -39,7 +39,7 @@ This template is community-driven. Your contributions help:
 4. Create a new branch for your changes:
 
    ```bash
-   git checkout -b feature/your-feature-name
+   git checkout -b feat/your-feature-name
    ```
 
 ## Development Workflow
@@ -112,7 +112,7 @@ bun run format
 
 Use descriptive branch names:
 
-- `feature/add-new-capability` - For new features
+- `feat/add-new-capability` - For new features
 - `fix/build-script-bug` - For bug fixes
 - `docs/update-readme` - For documentation
 - `refactor/simplify-structure` - For refactoring
@@ -135,11 +135,14 @@ test(package): add basic type check script
 
 - `feat` or `feature`: New feature
 - `fix`: Bug fix
-- `docs`: Documentation changes
+- `perf`: Performance improvements
 - `refactor`: Code refactoring
-- `test`: Adding or updating tests
+- `revert`: Reverting a previous commit
+- `docs`: Documentation changes
 - `build`: Build system changes
+- `test`: Adding or updating tests
 - `ci`: CI configuration changes
+- `style`: Code style changes (formatting, whitespace)
 - `chore`: Maintenance tasks
 
 ### Writing Code
@@ -164,8 +167,11 @@ bun run build
 # Lint (check)
 bun run lint
 
-# Format code
-bun run format
+# Formatting (check)
+bun run format:check
+
+# Tests
+bun run test
 ```
 
 Make sure:
@@ -174,6 +180,7 @@ Make sure:
 - No build errors or warnings
 - Code follows the style guide
 - Existing functionality is not broken
+- All tests pass
 
 ## Submitting Changes
 
@@ -189,7 +196,7 @@ Make sure:
 2. **Push your changes** to your fork:
 
    ```bash
-   git push origin feature/your-feature-name
+   git push origin feat/your-feature-name
    ```
 
 3. **Create a Pull Request** on GitHub targeting the `main` branch
@@ -209,9 +216,10 @@ Make sure:
 ### Pull Request Checklist
 
 - [ ] Code follows the project's style guidelines
-- [ ] All checks pass (`bun run types:check`)
+- [ ] All checks pass (`bun run lint`, `bun run types:check`)
 - [ ] Build succeeds (`bun run build`)
-- [ ] Code is properly formatted (`bun run format`)
+- [ ] Code is properly formatted (`bun run format:check`)
+- [ ] Tests pass (`bun run test`)
 - [ ] Commit messages follow conventional commits
 - [ ] Documentation is updated (if needed)
 - [ ] No breaking changes (or clearly documented if necessary)
@@ -223,7 +231,7 @@ Make sure:
 1. Create a new directory in `packages/`
 2. Copy the structure from an existing package (e.g., `packages/core`)
 3. Update `package.json` with appropriate metadata
-4. Add a `tsconfig.json` extending `@kumix/tsconfig/node`
+4. Add `tsconfig.json` (type-check, extends `@kumix/tsconfig/node`) and `tsconfig.build.json` (build, excludes `test/`) — copy both from `packages/core`
 5. Ensure the package is included in the workspace
 
 ### Package Structure
@@ -231,12 +239,15 @@ Make sure:
 ```
 packages/your-package/
 ├── src/
-│   ├── index.ts          # Main exports
-│   ├── types.ts          # Type definitions
+│   ├── index.ts            # Main exports
+│   ├── types.ts            # Type definitions
 │   └── ...
-├── package.json          # Package metadata
-├── tsconfig.json         # TypeScript configuration (builds with tsc)
-└── README.md             # Package documentation
+├── test/
+│   └── index.test.ts       # Tests (type-checked, excluded from build)
+├── package.json            # Package metadata
+├── tsconfig.json           # Type-check: src + test
+├── tsconfig.build.json     # Build: src only → dist/
+└── README.md               # Package documentation
 ```
 
 ### Publishing Packages (Maintainers Only)

@@ -67,8 +67,11 @@ packages/your-package/
 ├── src/
 │   ├── index.ts
 │   └── ...
+├── test/
+│   └── index.test.ts
 ├── package.json
-├── tsconfig.json  # builds with tsc
+├── tsconfig.json         # type-check: src + test
+├── tsconfig.build.json   # build: src only → dist/
 └── README.md
 ```
 
