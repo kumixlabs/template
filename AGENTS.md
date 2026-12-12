@@ -7,7 +7,7 @@
 - Workspaces: `packages/**`, `apps/**`, `examples/**` (defined in `package.json`).
 - Internal deps use workspace protocol: `"@kumix/other": "workspace:*"`.
 - `bun install` runs `prepare` → installs Husky hooks (v9, `.husky/_/`, gitignored).
-- `typescript` is pinned via bun catalog (`workspaces.catalog` in `package.json`). Use `"typescript": "catalog:"` — not a version string — when adding it as a dep. TS 7 (native) is safe here: only `tsc` runs; Biome/Vitest/Bun never touch the compiler API. Drop to 6.x only if adding tools that need it (typescript-eslint type-aware, ts-patch, ts-morph, TypeDoc, `next build` type-check).
+- `typescript` is a root-only devDependency; packages don't declare it and use the root `tsc`. TS 7 (native) is safe here: only `tsc` runs; Biome/Vitest/Bun never touch the compiler API. Drop to 6.x only if adding tools that need it (typescript-eslint type-aware, ts-patch, ts-morph, TypeDoc, `next build` type-check).
 
 ## Workspace Layout
 

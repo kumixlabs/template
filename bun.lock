@@ -18,7 +18,7 @@
         "lint-staged": "^17.7.0",
         "rimraf": "^6.1.4",
         "turbo": "^2.11.14",
-        "typescript": "catalog:",
+        "typescript": "^7.0.2",
         "vitest": "^5.1.2",
       },
     },
@@ -55,9 +55,6 @@
         "@types/node": "^26.6.12",
       },
     },
-  },
-  "catalog": {
-    "typescript": "7.0.2",
   },
   "packages": {
     "@babel/code-frame": ["@babel/code-frame@7.29.17", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.17", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-IdlVpcDeoDATtN2cfmnVk0A4XJKhu7SlpGuSaiOFdko09YC1MD07WokWUSEdw5R2o4o8VObX2LzViQW6VXnzkA=="],

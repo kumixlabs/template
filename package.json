@@ -37,7 +37,7 @@
     "lint-staged": "^17.7.0",
     "rimraf": "^6.1.4",
     "turbo": "^2.11.14",
-    "typescript": "catalog:",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "workspaces": {
@@ -45,10 +45,7 @@
       "packages/*",
       "examples/*",
       "apps/*"
-    ],
-    "catalog": {
-      "typescript": "7.0.2"
-    }
+    ]
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,cjs,mjs,cts,mts}": "biome check --write --no-errors-on-unmatched",
