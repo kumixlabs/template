@@ -24,15 +24,15 @@ for pkg in $PACKAGES; do
       exit 0
     fi
 
-    # Skip if this version is already on the registry. `npm view` returns
-    # non-zero when the package (or version) does not exist yet, so a missing
-    # package correctly proceeds to publish. This makes the script idempotent:
-    # re-running after a partial publish won't 403 on already-published versions.
+    # Skip if this exact version is already on the registry (checked by version,
+    # not the `latest` dist-tag). `npm view` returns non-zero when it is not
+    # published yet, so a missing package correctly proceeds to publish. This
+    # makes the script idempotent: re-running after a partial publish won't 403.
     pkg_name=$(node -p "require('./package.json').name")
     local_version=$(node -p "require('./package.json').version")
-    published_version=$(npm view "$pkg_name" version 2>/dev/null || echo "")
+    published_version=$(npm view "$pkg_name@$local_version" version 2>/dev/null || echo "")
 
-    if [ -n "$published_version" ] && [ "$local_version" = "$published_version" ]; then
+    if [ -n "$published_version" ]; then
       echo "⏭ Skipping $pkg_name: v$local_version already published"
       exit 0
     fi
@@ -41,13 +41,14 @@ for pkg in $PACKAGES; do
   ) || failed+=("$dir")
 done
 
-echo "🏷 Creating tag(s) with Changesets..."
-changeset git-tag
-
 if [ ${#failed[@]} -gt 0 ]; then
   echo "❌ Publishing failed for:" >&2
   printf '  - %s\n' "${failed[@]}" >&2
   exit 1
 fi
+
+# Only tag once every package is actually on the registry.
+echo "🏷 Creating tag(s) with Changesets..."
+bunx changeset git-tag
 
 echo "✅ Done!"
