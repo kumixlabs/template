@@ -19,6 +19,15 @@
     "types:check": "tsc --noEmit",
     "test": "node dist/index.js --test"
   },
+  "homepage": "https://github.com/kumixlabs/template",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kumixlabs/template.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/kumixlabs/template/issues"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "glob": "^15.0.3",

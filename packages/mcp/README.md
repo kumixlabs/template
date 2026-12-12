@@ -44,7 +44,7 @@ bun run dev
 
 ```bash
 cd packages/mcp
-bun run smoke
+bun run test
 ```
 
 ## Configuration

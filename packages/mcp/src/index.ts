@@ -10,8 +10,7 @@ import { glob } from "glob";
 import { z } from "zod";
 
 // Get current directory for ESM modules
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = dirname(fileURLToPath(import.meta.url));
 // Repo root (three levels up from packages/mcp/dist|src). Used as the `cwd` for
 // glob so that ignore patterns are matched against project-relative paths
 // (glob does not match ignore patterns against absolute paths reliably).
@@ -33,11 +32,6 @@ try {
 }
 
 // Package information cache
-// biome-ignore lint/suspicious/noExplicitAny: package metadata shape is dynamic
-const packages = new Map<string, any>();
-// biome-ignore lint/suspicious/noExplicitAny: component metadata shape is dynamic
-const components = new Map<string, any>();
-
 interface PackageInfo {
   name: string;
   version: string;
@@ -50,6 +44,15 @@ interface PackageInfo {
   packageDir: string;
   componentFiles: string[];
 }
+
+interface ComponentInfo {
+  name: string;
+  package: string;
+  path: string;
+}
+
+const packages = new Map<string, PackageInfo>();
+const components = new Map<string, ComponentInfo>();
 
 class KumixTemplateMCPServer {
   private async loadPackageInfo(): Promise<void> {
@@ -69,22 +72,20 @@ class KumixTemplateMCPServer {
         const packageJsonPath = join(packageDir, "package.json");
 
         try {
-          await access(packageJsonPath);
           const packageJsonContent = await readFile(packageJsonPath, "utf-8");
           const packageJson = JSON.parse(packageJsonContent);
 
           if (packageJson.name?.startsWith("@kumix/") && packageJson.name !== "@kumix/mcp") {
             // Check if package has src directory
             const srcDir = join(packageDir, "src");
+            const hasSrcDir = await access(srcDir).then(
+              () => true,
+              () => false,
+            );
             let componentFiles: string[] = [];
-            let hasSrcDir = false;
 
-            try {
-              await access(srcDir);
-              hasSrcDir = true;
-
-              // Get all TypeScript/TSX files in src directory.
-              // Use a relative pattern + cwd so the ignore patterns apply.
+            if (hasSrcDir) {
+              // Relative pattern + cwd so the ignore patterns apply.
               const relativeSrc = relative(PACKAGES_ROOT, srcDir).replace(/\\/g, "/");
               const componentFileRel = await glob(`${relativeSrc}/**/*.{ts,tsx}`, {
                 cwd: PACKAGES_ROOT,
@@ -92,10 +93,6 @@ class KumixTemplateMCPServer {
                 ignore: ["**/*.test.ts", "**/*.test.tsx", ...SCAN_IGNORE],
               });
               componentFiles = componentFileRel.map((p) => resolve(PACKAGES_ROOT, p));
-            } catch (error) {
-              // Package doesn't have a src directory — expected for some packages.
-              console.error(`[mcp] no src/ in ${packageJson.name}:`, error);
-              hasSrcDir = false;
             }
 
             // Extract exported components/members from package.json exports
@@ -124,7 +121,8 @@ class KumixTemplateMCPServer {
                 const componentName = basename(componentFile, extname(componentFile));
                 const relativePath = relative(srcDir, componentFile).replace(/\\/g, "/");
 
-                components.set(componentName, {
+                // Key = pkg/path; basename alone collides across packages (every pkg has index.ts).
+                components.set(`${packageJson.name}/${relativePath}`, {
                   name: componentName,
                   package: packageJson.name,
                   path: relativePath,
@@ -309,7 +307,6 @@ class KumixTemplateMCPServer {
     }
 
     try {
-      await access(resolvedPath);
       const code = await readFile(resolvedPath, "utf-8");
 
       return {
@@ -372,12 +369,9 @@ class KumixTemplateMCPServer {
     }
 
     // Try to find README or examples
-    const readmePath = pkg.srcDir
-      ? join(pkg.srcDir, "..", "README.md")
-      : join(pkg.packageDir, "README.md");
+    const readmePath = join(pkg.packageDir, "README.md");
 
     try {
-      await access(readmePath);
       const readme = await readFile(readmePath, "utf-8");
 
       return {
@@ -399,9 +393,8 @@ class KumixTemplateMCPServer {
           },
         ],
       };
-    } catch (error) {
-      console.error(`[mcp] no README for ${packageName}, generating example:`, error);
-      // Generate basic usage example
+    } catch {
+      // No README — fall back to a generated example.
       const example = this.generateUsageExample(packageName, componentName);
 
       return {
