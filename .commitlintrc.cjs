@@ -1,13 +1,24 @@
-const conventional = require("@commitlint/config-conventional");
-
+/** @type {import('@commitlint/types').UserConfig} */
 module.exports = {
   extends: ["@commitlint/config-conventional"],
   rules: {
-    ...conventional.rules,
     "type-enum": [
       2,
       "always",
-      ["feat", "feature", "fix", "refactor", "docs", "build", "test", "ci", "chore"],
+      [
+        "feat",
+        "feature",
+        "fix",
+        "perf",
+        "refactor",
+        "revert",
+        "docs",
+        "build",
+        "test",
+        "ci",
+        "style",
+        "chore",
+      ],
     ],
   },
 };

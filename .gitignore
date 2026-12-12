@@ -88,6 +88,7 @@ build
 # Nuxt.js build / generate output
 .nuxt
 dist
+dist-ssr
 
 # Gatsby files
 .cache/
@@ -141,3 +142,11 @@ next-env.d.ts
 .contentlayer
 .content-collections
 .source
+.cloudflare
+.nitro
+.output
+.tanstack
+.wrangler
+.vinxi
+__unconfig*
+todos.json

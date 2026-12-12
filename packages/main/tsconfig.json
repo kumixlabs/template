@@ -1,9 +1,8 @@
 {
   "extends": ["@kumix/tsconfig/node"],
   "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": "./src"
+    "outDir": "./dist"
   },
-  "include": ["src/**/*"],
-  "exclude": ["dist", "node_modules", ".turbo", "test"]
+  "include": ["src/**/*", "test/**/*"],
+  "exclude": ["dist", "node_modules", ".turbo"]
 }
