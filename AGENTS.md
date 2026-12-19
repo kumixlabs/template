@@ -3,7 +3,7 @@
 ## Quick Rules
 
 - **Always use `bun`, never `npm`/`yarn`.** Bun version is pinned by `packageManager` in `package.json`; CI (`oven-sh/setup-bun@v2`) reads it — never set `bun-version` in workflows.
-- Engines: `node >= 24`, `bun >= 1.4.0`.
+- Engines: `node >= 24`, `bun >= 1.5.0`.
 - Workspaces: `packages/**`, `apps/**`, `examples/**` (defined in `package.json`).
 - Internal deps use workspace protocol: `"@kumix/other": "workspace:*"`.
 - `bun install` runs `prepare` → installs Husky hooks (v9, `.husky/_/`, gitignored).

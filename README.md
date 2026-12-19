@@ -16,6 +16,8 @@ This template provides a ready-to-use setup for multi-package repositories with 
 
 ## Getting Started
 
+Requires [Bun](https://bun.sh) 1.5.0 or later and Node.js 24 or later.
+
 ```bash
 # Install dependencies
 bun install
